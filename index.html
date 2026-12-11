@@ -27,7 +27,6 @@
       --gold: #eab308;
       --gold-bg: #fef9c3;
       --radius: 18px;
-      --shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
     }
 
     * {
@@ -59,6 +58,13 @@
       flex-wrap: wrap;
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
     .app-title {
       display: flex;
       align-items: center;
@@ -82,7 +88,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -97,11 +103,11 @@
       align-items: center;
       gap: 8px;
       font-size: 17px;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.25s ease;
     }
 
     .points-pill.pop {
-      transform: scale(1.18);
+      transform: scale(1.14);
       background: #fef08a;
     }
 
@@ -119,7 +125,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.15s, opacity 0.2s;
     }
 
     button:hover:not(:disabled) {
@@ -147,23 +153,27 @@
       border-color: #1e40af;
     }
 
+    .btn-back {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      color: var(--text);
+      padding: 10px 16px;
+    }
+
     .btn-pause {
       background: #fffbeb;
       border-color: #f59e0b;
       color: #92400e;
     }
 
-    .btn-speak {
-      background: var(--blue-bg);
-      border-color: var(--blue);
-      color: #075985;
-      padding: 10px 16px;
-      font-size: 16px;
-      flex-shrink: 0;
+    .btn-small {
+      padding: 8px 14px;
+      font-size: 15px;
+      border-radius: 10px;
     }
 
     main {
-      max-width: 920px;
+      max-width: 860px;
       width: 100%;
       margin: 0 auto;
       padding: 28px 20px 64px;
@@ -175,8 +185,99 @@
       border: 2px solid var(--border);
       border-radius: var(--radius);
       padding: 28px;
-      box-shadow: var(--shadow);
       margin-bottom: 24px;
+      animation: sheetFadeIn 0.28s ease;
+    }
+
+    @keyframes sheetFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .value-box {
+      background: var(--primary-light);
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .value-perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .value-perk {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+    }
+
+    .ipad-hint {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .setup-box {
+      background: #f8fafc;
+      border: 2px solid #94a3b8;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .player-setup-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .player-setup-card.a-card {
+      border-color: var(--blue);
+    }
+
+    .player-setup-card.b-card {
+      border-color: var(--purple);
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-top: 8px;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 18px;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: var(--primary);
     }
 
     .menu-intro {
@@ -188,25 +289,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
     }
 
     .menu-card {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 24px;
       text-align: left;
       flex-direction: column;
       align-items: flex-start;
-      gap: 14px;
-      box-shadow: var(--shadow);
+      gap: 12px;
       position: relative;
     }
 
@@ -243,8 +344,8 @@
 
     .badge-mini {
       position: absolute;
-      top: 18px;
-      right: 18px;
+      top: 16px;
+      right: 16px;
       background: var(--green-bg);
       border: 2px solid var(--green);
       color: #14532d;
@@ -254,13 +355,13 @@
     }
 
     .menu-symbol {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 26px;
       border: 2px solid var(--border);
       flex-shrink: 0;
     }
@@ -270,7 +371,7 @@
       border: 2px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 22px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -281,13 +382,13 @@
     .step-dots {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .step-dot {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 2px solid var(--border);
       background: var(--bg);
@@ -295,7 +396,7 @@
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: 15px;
+      font-size: 14px;
       color: var(--muted);
     }
 
@@ -315,22 +416,22 @@
       background: #f8fafc;
       border: 2px solid #cbd5e1;
       border-radius: 16px;
-      padding: 24px;
-      margin: 20px 0 24px;
+      padding: 20px;
+      margin: 18px 0 22px;
     }
 
     .anim-step {
       opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 14px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .anim-step:last-child {
@@ -348,8 +449,8 @@
     }
 
     .anim-num {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: var(--primary);
       color: #ffffff;
@@ -361,15 +462,15 @@
     }
 
     .turn-banner {
-      padding: 18px 24px;
+      padding: 14px 20px;
       border-radius: 16px;
-      font-size: 21px;
+      font-size: 19px;
       font-weight: bold;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
@@ -391,29 +492,58 @@
       color: #14532d;
     }
 
+    .handover-sheet {
+      background: #f8fafc;
+      border: 3px solid #64748b;
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .handover-sheet.sheet-a {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+    }
+
+    .handover-sheet.sheet-b {
+      background: var(--purple-bg);
+      border-color: var(--purple);
+    }
+
+    .handover-sheet.sheet-team {
+      background: var(--green-bg);
+      border-color: var(--green);
+    }
+
+    .handover-anim-icon {
+      font-size: 54px;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: gentleFloat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+
     .situation-card {
       background: #f8fafc;
       border: 3px solid #94a3b8;
       border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-
-    .situation-content {
+      padding: 20px;
       display: flex;
       align-items: center;
       gap: 18px;
+      margin-bottom: 20px;
     }
 
     .situation-icon {
-      font-size: 38px;
+      font-size: 36px;
       background: #ffffff;
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 16px;
       display: flex;
       align-items: center;
@@ -423,7 +553,7 @@
     }
 
     .situation-text {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: bold;
       color: var(--text);
     }
@@ -431,15 +561,15 @@
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-bottom: 20px;
+      gap: 18px;
+      margin-bottom: 14px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 20px;
+      gap: 18px;
+      margin-bottom: 14px;
     }
 
     @media (max-width: 700px) {
@@ -450,10 +580,14 @@
 
     .choice-btn {
       flex-direction: column;
-      padding: 26px 18px;
-      gap: 14px;
+      padding: 22px 14px;
+      gap: 10px;
       border-width: 3px;
-      min-height: 165px;
+      min-height: 145px;
+    }
+
+    .choice-btn.picked-ring {
+      box-shadow: 0 0 0 4px var(--primary);
     }
 
     .zone-green {
@@ -477,12 +611,33 @@
     }
     .zone-red:hover:not(:disabled) { background: #fecaca; }
 
+    .saved-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 16px;
+    }
+
     .beam-wrapper {
       background: #f8fafc;
       border: 2px solid #cbd5e1;
       border-radius: 18px;
-      padding: 28px 24px;
-      margin-bottom: 24px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .beam-task-hint {
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--text);
+      margin-bottom: 14px;
     }
 
     .beam-labels {
@@ -490,12 +645,12 @@
       justify-content: space-between;
       font-weight: bold;
       margin-bottom: 14px;
-      font-size: 17px;
+      font-size: 16px;
     }
 
     .beam-track {
       position: relative;
-      height: 92px;
+      height: 88px;
       border-radius: 16px;
       background: linear-gradient(90deg, #dcfce7 0%, #e0f2fe 50%, #f1f5f9 100%);
       border: 3px solid #64748b;
@@ -521,59 +676,79 @@
       background: #ffffff;
       border: 3px solid var(--primary);
       border-radius: 14px;
-      padding: 12px 18px;
+      padding: 10px 16px;
       font-weight: bold;
       font-size: 17px;
       color: var(--primary);
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.18);
       cursor: grab;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       left: 50%;
       transform: translateX(-50%);
-      transition: box-shadow 0.15s;
+      transition: left 0.25s ease, transform 0.25s ease;
     }
 
-    .draggable-card:active {
+    .draggable-card.dragging {
+      transition: none;
       cursor: grabbing;
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.3);
     }
 
     .beam-hint-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-top: 18px;
+      gap: 14px;
+      margin-top: 16px;
       flex-wrap: wrap;
     }
 
     .sentence-grid {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .sentence-btn {
       justify-content: flex-start;
       text-align: left;
-      padding: 18px 22px;
+      padding: 18px 20px;
       background: var(--purple-bg);
       border: 2px solid var(--purple-border);
       color: #3b0764;
-      font-size: 19px;
+      font-size: 18px;
     }
     .sentence-btn:hover:not(:disabled) {
       background: #e9d5ff;
       border-color: var(--purple);
     }
 
+    .sentence-btn.picked-ring {
+      border: 3px solid var(--primary);
+      background: #ffffff;
+    }
+
+    .sentence-btn.quiz-selected-option {
+      background: #ffffff;
+      border: 4px solid var(--primary);
+      color: var(--text);
+      opacity: 1;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.16);
+    }
+
+    .sentence-btn.quiz-dimmed-option {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      color: #64748b;
+      opacity: 0.48;
+      transform: scale(0.985);
+    }
+
     .quiz-feedback {
       border-radius: 14px;
       padding: 20px;
-      margin: 18px 0;
+      margin: 16px 0;
       border-width: 2px;
       border-style: solid;
     }
@@ -590,18 +765,19 @@
       color: #7f1d1d;
     }
 
-    .compare-box {
-      background: #f8fafc;
-      border: 3px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 24px;
+    .talk-prompt-box {
+      background: #fefce8;
+      border: 2px solid #facc15;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
     }
 
     .compare-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin: 16px 0;
+      gap: 18px;
+      margin-bottom: 18px;
     }
 
     @media (max-width: 650px) {
@@ -611,65 +787,63 @@
     }
 
     .choice-summary {
-      background: var(--surface);
+      background: #ffffff;
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       text-align: center;
     }
 
-    .reflection-box {
-      background: #fefce8;
-      border: 2px solid #facc15;
-      border-radius: 14px;
-      padding: 20px;
-      margin: 18px 0;
+    .unit-summary-card {
+      text-align: center;
+      padding: 28px 20px;
+      background: #fffbeb;
+      border: 3px solid var(--gold);
+      border-radius: 22px;
     }
 
-    .impulse-box {
-      margin-top: 12px;
-      padding: 12px 16px;
-      background: #ffffff;
-      border: 2px dashed #eab308;
-      border-radius: 12px;
-      font-size: 16px;
-      color: #713f12;
-    }
-
-    .impulse-chips {
+    .star-burst {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .burst-star {
+      font-size: 42px;
+      opacity: 0;
+      transform: scale(0.2) rotate(-25deg);
+      transition: opacity 0.35s ease, transform 0.5s ease;
+    }
+
+    .burst-star.show {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .score-banner-box {
+      display: inline-flex;
+      align-items: center;
       gap: 10px;
-      margin-top: 8px;
-    }
-
-    .impulse-chip {
-      background: #fef9c3;
-      border: 1px solid #eab308;
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 15px;
+      background: var(--gold-bg);
+      border: 2px solid var(--gold);
+      color: #713f12;
       font-weight: bold;
+      font-size: 20px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      margin: 10px 0 18px;
     }
 
-    .talk-textarea {
-      width: 100%;
-      min-height: 92px;
-      margin-top: 14px;
-      padding: 14px 16px;
-      font-family: Verdana, Arial, sans-serif;
-      font-size: 17px;
-      line-height: 1.5;
-      border: 2px solid #94a3b8;
-      border-radius: 12px;
-      background: #ffffff;
-      color: var(--text);
-      resize: vertical;
-    }
-
-    .talk-textarea:focus {
-      outline: none;
-      border-color: var(--primary);
+    .learned-box {
+      max-width: 620px;
+      margin: 0 auto 22px;
+      background: #f0fdf4;
+      border: 2px solid var(--green);
+      color: #14532d;
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: left;
     }
 
     .grand-award-card {
@@ -682,29 +856,21 @@
       flex-direction: column;
       align-items: center;
       background: var(--gold-bg);
-      border: 5px solid var(--gold);
+      border: 4px solid var(--gold);
       border-radius: 28px;
       padding: 34px 44px;
       margin: 24px 0 30px;
-      box-shadow: 0 12px 30px rgba(234, 179, 8, 0.3);
-      animation: badgePop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation: badgePop 0.7s ease forwards;
     }
 
     @keyframes badgePop {
-      0% { transform: scale(0.25) rotate(-10deg); opacity: 0; }
-      70% { transform: scale(1.08) rotate(2deg); opacity: 1; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .grand-emoji {
       font-size: 76px;
       margin-bottom: 12px;
-      animation: floatGentle 2.4s ease-in-out infinite;
-    }
-
-    @keyframes floatGentle {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
     }
 
     .confetti-piece {
@@ -757,9 +923,12 @@
 <body>
 
   <header>
-    <div class="app-title">
-      <div class="app-icon">🛡️</div>
-      <span>Meine Grenze – deine Grenze</span>
+    <div class="header-left">
+      <button id="btn-back" class="btn-back" onclick="goBack()" title="Einen Schritt zurück (Pfeiltaste links)">⬅️ Zurück</button>
+      <div class="app-title">
+        <div class="app-icon">🛡️</div>
+        <span>Meine Grenze – deine Grenze</span>
+      </div>
     </div>
     <div class="header-actions">
       <div id="points-pill" class="points-pill">
@@ -772,15 +941,79 @@
   </header>
 
   <main>
-    <!-- ÜBERSICHT -->
-    <section id="view-home">
+    <!-- SHEET 1: WAS LERNT IHR HEUTE? -->
+    <section id="view-intro">
+      <div class="card">
+        <div class="value-box">
+          <h1 style="font-size: 23px; color: #1e3a8a;">🎯 Was lernt ihr heute?</h1>
+          <p style="margin-top: 8px; color: var(--text);">
+            Ihr versetzt euch in verschiedene Situationen, übt klare „Stopp“-Sätze und achtet Grenzen – im Alltag und auf Social Media.
+          </p>
+
+          <div class="value-perks">
+            <div class="value-perk"><strong>🎭 Perspektive wechseln:</strong> Ihr fühlt euch in andere rein.</div>
+            <div class="value-perk"><strong>💬 Klar „Stopp“ sagen:</strong> Ihr bleibt ruhig und deutlich – live und im Chat.</div>
+            <div class="value-perk"><strong>🤝 Andere achten:</strong> Ihr schützt Respekt und Vertrauen.</div>
+          </div>
+        </div>
+
+        <div class="ipad-hint">
+          💡 <strong>Vorlesen am iPad:</strong> Markiert einen Text und tippt auf <em>„Sprechen“</em>.
+        </div>
+
+        <button class="btn-primary" onclick="openPlayersSheet()">▶️ Weiter: Wer macht heute mit? ➡️</button>
+      </div>
+    </section>
+
+    <!-- SHEET 2: WER MACHT HEUTE MIT? -->
+    <section id="view-players" class="hidden">
+      <div class="card">
+        <div class="setup-box">
+          <h1 style="font-size: 22px;">👤 Wer macht heute mit?</h1>
+          <p style="font-size: 16px; color: var(--muted); margin-top: 6px;">
+            Tragt eure Namen oder Spitznamen ein. Klickt einfach ins Feld.
+          </p>
+
+          <div class="setup-grid">
+            <div class="player-setup-card a-card">
+              <label for="input-name-a" style="font-weight: bold; color: #075985;">Erste Person</label>
+              <input
+                id="input-name-a"
+                class="name-input"
+                type="text"
+                value=""
+                placeholder="Person A"
+                oninput="updatePlayerSettings()"
+              />
+            </div>
+
+            <div class="player-setup-card b-card">
+              <label for="input-name-b" style="font-weight: bold; color: #4c1d95;">Zweite Person</label>
+              <input
+                id="input-name-b"
+                class="name-input"
+                type="text"
+                value=""
+                placeholder="Person B"
+                oninput="updatePlayerSettings()"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="openOverview()">▶️ Weiter zu den Übungen ➡️</button>
+      </div>
+    </section>
+
+    <!-- SHEET 3: ÜBERSICHT DER ÜBUNGEN -->
+    <section id="view-home" class="hidden">
       <div class="card">
         <div class="menu-intro">
           <div>
-            <strong>Arbeitet zu zweit (Person A & Person B).</strong><br />
-            <span style="color: var(--muted);">Startet bei <strong>1</strong> und arbeitet euch bis <strong>4</strong> durch. Am Ende wartet euer Abzeichen!</span>
+            <strong id="menu-pair-label">Ihr wechselt euch ab (Person A &amp; Person B).</strong><br />
+            <span style="color: var(--muted);">Wählt eine Übung von <strong>1</strong> bis <strong>4</strong>.</span>
           </div>
-          <button class="btn-speak" onclick="speakText('Arbeitet zu zweit, Person A und Person B. Startet bei Übung 1 und arbeitet euch bis Übung 4 durch. Am Ende wartet euer Abzeichen.')">🔊 Vorlesen</button>
+          <button class="btn-small" onclick="openPlayersSheet()">✏️ Namen ändern</button>
         </div>
 
         <div class="menu-grid">
@@ -791,7 +1024,7 @@
               <div class="menu-symbol" style="background: var(--green-bg); border-color: var(--green);">🚦</div>
             </div>
             <h3>1. Ampel-Check</h3>
-            <p style="font-weight: normal; color: var(--muted);">Grün, Gelb oder Rot wählen und kurz sprechen.</p>
+            <p style="font-weight: normal; color: var(--muted);">Grün, Gelb oder Rot wählen und kurz darüber sprechen.</p>
           </button>
 
           <button class="menu-card" id="menu-card-2" onclick="startExercise(2)">
@@ -801,7 +1034,7 @@
               <div class="menu-symbol" style="background: var(--blue-bg); border-color: var(--blue);">📏</div>
             </div>
             <h3>2. Abstands-Strahl</h3>
-            <p style="font-weight: normal; color: var(--muted);">Karte auf dem Strahl von Nah bis Weit weg schieben.</p>
+            <p style="font-weight: normal; color: var(--muted);">Karte so schieben, wie der Abstand für die Person okay ist.</p>
           </button>
 
           <button class="menu-card" id="menu-card-3" onclick="startExercise(3)">
@@ -811,23 +1044,23 @@
               <div class="menu-symbol" style="background: var(--purple-bg); border-color: var(--purple);">💬</div>
             </div>
             <h3>3. Stopp-Quiz</h3>
-            <p style="font-weight: normal; color: var(--muted);">Höfliche und klare Stopp-Sätze erkennen.</p>
+            <p style="font-weight: normal; color: var(--muted);">Zusammen gute Stopp-Sätze finden – live &amp; im Chat.</p>
           </button>
 
           <button class="menu-card" id="menu-card-4" onclick="startExercise(4)">
             <span class="badge-mini hidden" id="done-tag-4">✅ Fertig</span>
             <div class="menu-top-row">
               <span class="ex-number">4</span>
-              <div class="menu-symbol" style="background: var(--yellow-bg); border-color: var(--yellow);">🤝</div>
+              <div class="menu-symbol" style="background: var(--yellow-bg); border-color: var(--yellow);">⚖️</div>
             </div>
-            <h3>4. Helfen oder Einmischen?</h3>
-            <p style="font-weight: normal; color: var(--muted);">7 Quiz-Fragen zu Hilfe, Tipps & Privatem.</p>
+            <h3>4. Das ist ok vs. Das ist grenzüberschreitend</h3>
+            <p style="font-weight: normal; color: var(--muted);">Zusammen Situationen aus Alltag und Social Media prüfen.</p>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ÜBUNG -->
+    <!-- SHEET 4: ÜBUNG -->
     <section id="view-exercise" class="hidden">
       <div class="progress-box">
         <strong id="exercise-title">Übung</strong>
@@ -836,46 +1069,68 @@
       </div>
 
       <div class="card">
-        <!-- ANIMIERTE BEISPIEL-ANLEITUNG -->
+        <!-- BEISPIEL-ANLEITUNG -->
         <div id="demo-container">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-            <h2 style="font-size: 21px;">👀 So geht die Übung (Beispiel):</h2>
-            <div style="display: flex; gap: 10px;">
-              <button class="btn-speak" onclick="replayDemoAnimation()">🔄 Nochmal zeigen</button>
-              <button class="btn-speak" id="btn-read-demo">🔊 Vorlesen</button>
-            </div>
+            <h2 style="font-size: 21px;">👀 So geht es:</h2>
+            <button class="btn-small" onclick="replayDemoAnimation()">🔄 Nochmal zeigen</button>
           </div>
 
           <div class="anim-demo-stage" id="anim-demo-stage"></div>
 
-          <button class="btn-primary" onclick="startRealTasks()">▶️ Verstanden – Übung starten</button>
+          <button class="btn-primary" onclick="startRealTasks()">▶️ Verstanden – los geht’s</button>
         </div>
 
         <!-- AKTIVE ÜBUNG -->
         <div id="task-container" class="hidden">
           <div id="turn-banner"></div>
 
-          <div class="situation-card">
-            <div class="situation-content">
-              <div class="situation-icon" id="card-icon">📘</div>
-              <div class="situation-text" id="card-text">Situation</div>
-            </div>
-            <button class="btn-speak" id="btn-read-card">🔊 Vorlesen</button>
+          <div id="situation-wrapper" class="situation-card">
+            <div class="situation-icon" id="card-icon">📘</div>
+            <div class="situation-text" id="card-text">Situation</div>
           </div>
 
           <div id="answer-area"></div>
-          <div id="compare-area" class="compare-box hidden"></div>
+          <div id="talk-question-sheet" class="hidden"></div>
+          <div id="round-done-sheet" class="hidden"></div>
+          <div id="quiz-feedback-sheet" class="hidden"></div>
         </div>
 
-        <!-- ABZEICHEN-VERLEIHUNG (ERSCHEINT ERST NACH ÜBUNG 4) -->
+        <!-- ZWISCHENSTAND NACH JEDER EINHEIT -->
+        <div id="unit-summary-container" class="unit-summary-card hidden">
+          <div style="font-size: 15px; font-weight: bold; color: #854d0e; text-transform: uppercase;">Einheit geschafft!</div>
+          <h2 id="unit-summary-title" style="font-size: 25px; margin-top: 4px;">Zwischenstand</h2>
+
+          <div class="star-burst" id="unit-star-burst">
+            <span class="burst-star">⭐</span>
+            <span class="burst-star">🌟</span>
+            <span class="burst-star">⭐</span>
+            <span class="burst-star">🌟</span>
+            <span class="burst-star">⭐</span>
+          </div>
+
+          <div class="score-banner-box">
+            <span>⭐</span>
+            <span id="unit-current-points">Aktueller Stand: 0 Punkte</span>
+          </div>
+
+          <div class="learned-box">
+            <strong>💡 Das habt ihr hier geübt:</strong>
+            <p id="unit-learned-text" style="margin-top: 6px;"></p>
+          </div>
+
+          <button class="btn-primary" id="btn-after-unit" onclick="continueAfterUnit()">🏠 Zurück zur Übersicht</button>
+        </div>
+
+        <!-- ABZEICHEN-VERLEIHUNG -->
         <div id="award-container" class="grand-award-card hidden">
           <h2 style="font-size: 28px; color: #14532d;">🎉 Geschafft! Abzeichen-Verleihung!</h2>
-          <p style="margin-top: 8px; color: var(--muted);">Ihr habt alle Übungen gemeistert. Hier ist euer Team-Abzeichen:</p>
+          <p style="margin-top: 8px; color: var(--muted);">Ihr habt alle Übungen geschafft. Hier ist euer Abzeichen:</p>
 
           <div class="grand-badge">
             <div class="grand-emoji">🛡️</div>
-            <div style="font-size: 26px; font-weight: bold; color: #713f12;">Safe-Space-Team</div>
-            <div style="font-size: 16px; color: #854d0e; margin-top: 4px;">Klare Grenzen &amp; sicherer Raum füreinander</div>
+            <div id="award-team-names" style="font-size: 26px; font-weight: bold; color: #713f12;">Safe-Space-Team</div>
+            <div style="font-size: 16px; color: #854d0e; margin-top: 4px;">Klare Grenzen &amp; respektvoller Umgang</div>
             <div id="award-final-points" style="font-size: 19px; font-weight: bold; color: #854d0e; margin-top: 12px;">0 Punkte gesammelt</div>
           </div>
 
@@ -893,170 +1148,516 @@
       <div style="font-size: 48px; margin-bottom: 14px;">⏸️</div>
       <h2 style="font-size: 24px; margin-bottom: 10px;">Kurze Pause</h2>
       <p style="margin-bottom: 26px; color: var(--muted);">
-        Atme kurz durch. Wenn du bereit bist, geht es weiter.
+        Kurz durchatmen. Wenn ihr bereit seid, geht es weiter.
       </p>
       <button class="btn-primary" onclick="togglePause(false)">▶️ Weiterarbeiten</button>
     </div>
   </div>
 
   <script>
+    function buildDemoSteps(exId) {
+      const a = playerA.name;
+      const b = playerB.name;
+      if (exId === 1) {
+        return [
+          { num: "1", icon: "🎭", text: "Ihr lest eine kurze Situation über eine Person (z. B. <strong>Lukas</strong>)." },
+          { num: "2", icon: "📲", text: `Erst wählt <strong>${a}</strong> allein Grün, Gelb oder Rot für diese Person. Dann wechselt ihr das iPad. Danach wählt <strong>${b}</strong>.` },
+          { num: "3", icon: "👀", text: "Danach schaut ihr beide aufs iPad und redet kurz darüber (<strong>+10 Punkte</strong>)." }
+        ];
+      }
+      if (exId === 2) {
+        return [
+          { num: "1", icon: "📏", text: "Ihr lest eine kurze Situation und schiebt die Karte auf dem Strahl so, <strong>wie der Abstand für die Person okay ist</strong>." },
+          { num: "2", icon: "📲", text: `Erst schiebt <strong>${a}</strong> die Karte allein. Dann wechselt ihr das iPad. Danach schiebt <strong>${b}</strong> die Karte.` },
+          { num: "3", icon: "👀", text: "Danach schaut ihr beide aufs iPad und sprecht über den passenden Abstand (<strong>+10 Punkte</strong>)." }
+        ];
+      }
+      if (exId === 3) {
+        return [
+          { num: "1", icon: "🤝", text: `<strong>${a} und ${b}</strong> schauen zusammen aufs iPad.` },
+          { num: "2", icon: "💬", text: "Ihr lest die Situation und wählt gemeinsam den <strong>freundlichen, klaren Stopp-Satz</strong>." },
+          { num: "3", icon: "⭐", text: "Richtig = <strong>+10 Punkte</strong>. Zu schroff oder unklar = <strong>0 Punkte</strong>." }
+        ];
+      }
+      return [
+        { num: "1", icon: "🤝", text: `<strong>${a} und ${b}</strong> schauen zusammen aufs iPad.` },
+        { num: "2", icon: "⚖️", text: "Ihr entscheidet gemeinsam: <strong>Das ist ok</strong> oder <strong>Das ist grenzüberschreitend</strong>." },
+        { num: "3", icon: "⭐", text: "Jede richtige Antwort bringt <strong>+10 Punkte</strong>." }
+      ];
+    }
+
     const EXERCISES = {
       1: {
         title: "1. Ampel-Check",
-        demoSpeech: "Beispiel für 1. Ampel-Check. Schritt 1: Lest die Karte. Schritt 2: Person A wählt Grün, Gelb oder Rot. Schritt 3: Person B wählt auch. Danach redet ihr kurz und tragt eure Gedanken ins Feld ein.",
-        demoSteps: [
-          { num: "1", icon: "✏️", text: "Lest die Karte. Beispiel: <strong>„Jemand nimmt ungefragt deinen Stift.“</strong>" },
-          { num: "2", icon: "👤", text: "<strong>Person A</strong> wählt 🟢 Grün, 🟡 Gelb oder 🔴 Rot." },
-          { num: "3", icon: "✍️", text: "<strong>Person B</strong> wählt auch – dann sprecht ihr kurz und tragt eure Gedanken ein (<strong>+10 Punkte</strong>)." }
-        ],
+        learned: "Ihr habt geübt, euch in andere reinzufühlen und zu erkennen, wann eine Grenze grün, gelb oder rot sein kann.",
         items: [
           {
             icon: "✏️",
-            text: "Jemand nimmt ungefragt deinen Stift.",
-            reflection: "<strong>Wie findet ihr das – und warum?</strong>",
-            impulses: ["Freunde vs. Fremde", "kurz leihen", "vorher fragen", "eigene Sachen"]
+            text: "Lukas hat seinen Lieblingsstift auf den Tisch gelegt. Jonas, den er kaum kennt, nimmt ihn einfach.",
+            colorQuestions: {
+              green: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Wann wäre es für ${name} okay, dass jemand den Stift nimmt?`,
+              yellow: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Wann wäre es für ${name} noch okay – und wann kippt es ins Gelbe?`,
+              red: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Was stört ${name} hier – und wie könnte jemand besser fragen?`
+            }
           },
           {
             icon: "🧍",
-            text: "Jemand stellt sich sehr nah vor dich.",
-            reflection: "<strong>Wie fühlt sich das an – und wann ist es okay?</strong>",
-            impulses: ["lautes Klassenzimmer", "gute Freunde", "unangenehm", "Platz brauchen"]
+            text: "Mia steht auf dem Pausenhof. Eine andere Person stellt sich sehr dicht vor sie.",
+            colorQuestions: {
+              green: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Wer darf so nah an ${name} heran – und warum passt es da?`,
+              yellow: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Wovon hängt es ab, ob ${name} das noch in Ordnung findet?`,
+              red: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Was braucht ${name} jetzt, damit es sich wieder gut anfühlt?`
+            }
           },
           {
             icon: "📱",
-            text: "Jemand schaut auf dein Handy.",
-            reflection: "<strong>Was denkt ihr darüber?</strong>",
-            impulses: ["zusammen Video schauen", "Nachrichten", "Fotos", "Privatsphäre"]
+            text: "Tariq zeigt am Tisch ein Bild. Plötzlich wischt jemand neben ihm einfach weiter auf dem Handy.",
+            colorQuestions: {
+              green: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Wann darf jemand auf dem Handy weiterwischen?`,
+              yellow: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Was wäre für ${name} noch okay – und wo beginnt die Grenze?`,
+              red: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Was möchte ${name} hier schützen – und wie kann ${name} das stoppen?`
+            }
           },
           {
             icon: "💬",
-            text: "Jemand fragt immer wieder, warum du traurig bist.",
-            reflection: "<strong>Wann hilft Nachfragen – und wann nervt es?</strong>",
-            impulses: ["es ist mir unangenehm", "Sorgen machen", "allein sein wollen", "Druck", "später reden"]
+            text: "Nora wirkt nach dem Sport geknickt. Ein Mitschüler fragt sie immer wieder, was los ist.",
+            colorQuestions: {
+              green: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Wann tut Nachfragen ${name} gut – und wann hilft es?`,
+              yellow: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Wann ist Nachfragen für ${name} okay – und wann wird es zu viel?`,
+              red: (speaker, listener, name) =>
+                `Stell dir vor, du bist ${name}: Was bräuchte ${name} stattdessen, wenn gerade keine Lust auf Reden da ist?`
+            }
           }
         ]
       },
       2: {
         title: "2. Abstands-Strahl",
-        demoSpeech: "Beispiel für 2. Abstands-Strahl. Schiebt die Karte auf dem Strahl zwischen Nah und Weit weg. Zuerst Person A, dann Person B. Danach redet ihr kurz und tragt eure Gedanken ein.",
-        demoSteps: [
-          { num: "1", icon: "🗺️", text: "Lest die Situation. Beispiel: <strong>„Eine fremde Person fragt nach dem Weg.“</strong>" },
-          { num: "2", icon: "↔️", text: "Schiebt die Karte auf dem Strahl zwischen <strong>Nah</strong> und <strong>Weit weg</strong> (erst Person A, dann Person B)." },
-          { num: "3", icon: "✍️", text: "Sprecht kurz und tragt eure Gedanken ins Feld ein (<strong>+10 Punkte</strong>)." }
-        ],
+        learned: "Ihr habt geübt, den passenden Abstand einzuschätzen, darüber zu sprechen und auf Körpersprache zu achten.",
         items: [
           {
             icon: "👋",
-            text: "Eine Freundin oder ein Freund spricht mit dir.",
-            reflection: "<strong>Warum habt ihr eure Karten genau dort hingelegt?</strong>",
-            impulses: ["Vertrauen", "Thema des Gesprächs", "Laune", "Platz zum Wohlfühlen"]
+            text: "Samira trifft eine gute Freundin nach den Ferien auf dem Schulhof.",
+            talkQuestion: (a, b, name) =>
+              `Welcher Abstand passt für ${name} auf dem Schulhof – und was hilft guten Freunden, den richtigen Abstand zu finden?`
           },
           {
             icon: "🗺️",
-            text: "Eine fremde Person fragt nach dem Weg.",
-            reflection: "<strong>Worauf achtet ihr bei fremden Personen?</strong>",
-            impulses: ["Sicherheit", "nicht kennen", "kurzes Gespräch", "Abstand halten"]
+            text: "Leon wartet allein an der Bushaltestelle. Eine fremde Person fragt nach dem Weg.",
+            talkQuestion: (a, b, name) =>
+              `Welcher Abstand wäre für ${name} bei einer fremden Person okay (zum Beispiel eine Armlänge oder zwei Armlängen) – und wie kann ${name} helfen und sich trotzdem sicher fühlen?`
           },
           {
             icon: "🤗",
-            text: "Jemand möchte dich trösten.",
-            reflection: "<strong>Was hilft euch, wenn es euch schlecht geht?</strong>",
-            impulses: ["Ruhe", "zuhören", "Berührung vs. Abstand", "vorher fragen"]
+            text: "Emil hat eine schlechte Note bekommen und wird von jemandem getröstet.",
+            talkQuestion: (a, b, name) =>
+              `Wie viel Nähe ist für ${name} beim Trösten okay – und woran erkennt man an der Körpersprache, dass es der anderen Person zu nah wird?`
           },
           {
-            icon: "🫱",
-            text: "Jemand berührt deine Schulter.",
-            reflection: "<strong>Wovon hängt es ab, ob das okay ist?</strong>",
-            impulses: ["wer berührt", "erschrecken", "Überraschung", "eigener Körper"]
+            icon: "🚌",
+            text: "Chiara sitzt im Bus. Jemand setzt sich direkt neben sie.",
+            talkQuestion: (a, b, name) =>
+              `Wo steht die Karte für ${name} im Bus – und was hilft ${name}, wenn es im Bus zu eng wird?`
           }
         ]
       },
       3: {
         title: "3. Stopp-Quiz",
-        demoSpeech: "Beispiel für 3. Stopp-Quiz. Wählt den Satz, der höflich und klar ist. Unhöfliche Sätze geben keine Punkte.",
-        demoSteps: [
-          { num: "1", icon: "🗣️", text: "Lest die Situation. Beispiel: <strong>„Person A redet dir immer dazwischen.“</strong>" },
-          { num: "2", icon: "❓", text: "Wählt den <strong>höflichen und klaren Stopp-Satz</strong> aus." },
-          { num: "3", icon: "⭐", text: "Richtige Antwort = <strong>+10 Punkte</strong>. Unhöfliche Antwort = <strong>0 Punkte</strong>." }
-        ],
+        learned: "Ihr habt geübt, Grenzen ruhig, klar und freundlich auszusprechen – im Gespräch und im Chat.",
         items: [
           {
             icon: "🗣️",
-            text: "Person A redet dir immer dazwischen.",
+            text: "Jemand redet dir im Gespräch immer dazwischen.",
             options: [
-              { text: "„Bitte lass mich erst ausreden, Stopp.“", correct: true, why: "Höflich mit „Bitte“ und trotzdem klar – super!" },
-              { text: "„Halt die Klappe, du nervst total!“", correct: false, why: "Unhöflich und verletzend – das gibt 0 Punkte." },
-              { text: "„Ist egal, mach einfach weiter.“", correct: false, why: "Damit setzt du keine Grenze – 0 Punkte." }
+              {
+                text: "„Bitte lass mich erst ausreden, Stopp.“",
+                correct: true,
+                why: "Richtig! Der Satz ist freundlich und klar. Die andere Person merkt sofort, dass du ausreden möchtest, und fühlt sich nicht beschimpft."
+              },
+              {
+                text: "„Halt die Klappe, du nervst total!“",
+                correct: false,
+                why: "Falsch (0 Punkte). Anschreien wirkt eskalierend: Die andere Person fühlt sich nicht nur abgelehnt, sondern wird oft selbst sauer und geht auf Streit."
+              },
+              {
+                text: "„Ist egal, mach einfach weiter.“",
+                correct: false,
+                why: "Falsch (0 Punkte). Wenn ihr nachgebt, obwohl es stört, merkt die andere Person nicht, dass hier eure Grenze ist."
+              }
             ]
           },
           {
             icon: "🔒",
-            text: "Person A stellt sehr private Fragen.",
+            text: "Jemand stellt dir sehr private Fragen.",
             options: [
-              { text: "„Bitte frag das nicht, das ist für mich privat.“", correct: true, why: "Höflich und eindeutig – du musst den Grund nicht erklären." },
-              { text: "„Was geht dich das an, du Spion?!“", correct: false, why: "Zu unfreundlich – das gibt 0 Punkte." },
-              { text: "„Ich erzähle es dir, wenn du mich in Ruhe lässt.“", correct: false, why: "Bei Privatem darfst du direkt Nein sagen – 0 Punkte." }
+              {
+                text: "„Bitte frag das nicht, das ist für mich privat.“",
+                correct: true,
+                why: "Richtig! Du setzt ruhig eine klare Grenze und musst dich nicht erklären."
+              },
+              {
+                text: "„Was geht dich das an, du Spion?!“",
+                correct: false,
+                why: "Falsch (0 Punkte). Ein Schimpfwort wie „Spion“ macht die andere Person schnell wütend – dann gibt es Streit statt Respekt."
+              },
+              {
+                text: "„Ich erzähle es dir, wenn du mich in Ruhe lässt.“",
+                correct: false,
+                why: "Falsch (0 Punkte). Das klingt, als würdest du es später doch erzählen – bei Privatem dürft ihr direkt Nein sagen."
+              }
             ]
           },
           {
-            icon: "🛠️",
-            text: "Person A gibt dir ungefragt Tipps.",
+            icon: "📸",
+            text: "Social Media: Jemand postet ein peinliches Foto von dir in den Gruppenchat.",
             options: [
-              { text: "„Danke, bitte lass es mich zuerst allein probieren.“", correct: true, why: "Freundlich und klar – so bleibt es respektvoll." },
-              { text: "„Tu nicht so schlau, du hast keine Ahnung!“", correct: false, why: "Unhöflich und abwertend – 0 Punkte." },
-              { text: "„Mach du es einfach für mich.“", correct: false, why: "Das ist keine Stopp-Grenze – 0 Punkte." }
+              {
+                text: "„Bitte lösch das Foto sofort, ich möchte nicht ohne Erlaubnis gepostet werden.“",
+                correct: true,
+                why: "Richtig! Du nennst klar dein Recht am eigenen Bild und bittest ruhig ums Löschen."
+              },
+              {
+                text: "„Ich poste jetzt ein noch schlimmeres Bild von dir als Rache!“",
+                correct: false,
+                why: "Falsch (0 Punkte). Rache heizt den Streit an: Die andere Person wird sauer und teilt das Bild aus Ärger vielleicht noch weiter."
+              },
+              {
+                text: "„Haha, voll lustig“, obwohl du dich unwohl fühlst.",
+                correct: false,
+                why: "Falsch (0 Punkte). Wenn ihr mitlacht, denken andere, das Foto sei völlig okay."
+              }
+            ]
+          },
+          {
+            icon: "📲",
+            text: "Social Media: Jemand schickt dir 20 Nachrichten hintereinander, weil du nicht sofort antwortest.",
+            options: [
+              {
+                text: "„Stopp bitte, ich habe gerade keine Zeit und melde mich später.“",
+                correct: true,
+                why: "Richtig! Du setzt ein klares Stopp und gibst trotzdem Ruhe, wann du dich meldest."
+              },
+              {
+                text: "„Bist du völlig bescheuert, hör auf mein Handy vollzuspammen!“",
+                correct: false,
+                why: "Falsch (0 Punkte). Eine Beleidigung macht die andere Person verletzt oder wütend, statt das Tempo rauszunehmen."
+              },
+              {
+                text: "„Ich antworte sofort gestresst, damit Ruhe ist.“",
+                correct: false,
+                why: "Falsch (0 Punkte). Wenn ihr unter Druck sofort antwortet, merkt die andere Person nicht, dass es euch zu viel wird."
+              }
             ]
           },
           {
             icon: "🧍",
-            text: "Person A steht dir direkt auf der Pelle.",
+            text: "Jemand kommt dir zu nah.",
             options: [
-              { text: "„Bitte geh einen Schritt zurück, das ist mir zu nah.“", correct: true, why: "Ruhig, höflich mit „Bitte“ und leicht verständlich." },
-              { text: "„Verzieh dich endlich!“", correct: false, why: "Zu schroff und unhöflich – 0 Punkte." },
-              { text: "„Ich drehe mich einfach weg und sage nichts.“", correct: false, why: "Ein kurzer Satz hilft der anderen Person sofort." }
+              {
+                text: "„Bitte geh einen Schritt zurück, das ist mir zu nah.“",
+                correct: true,
+                why: "Richtig! Du sagst ruhig, was du brauchst, und erklärst kurz dein Gefühl."
+              },
+              {
+                text: "„Verzieh dich endlich!“",
+                correct: false,
+                why: "Falsch (0 Punkte). „Verzieh dich!“ wirkt sehr schroff und eskalierend – die andere Person fühlt sich nicht nur abgelehnt, sondern wird oft sogar sauer."
+              },
+              {
+                text: "„Ich drehe mich einfach weg und sage nichts.“",
+                correct: false,
+                why: "Falsch (0 Punkte). Stumm wegdrehen kann unhöflich wirken; ein kurzer Satz hilft beim Verstehen."
+              }
             ]
           }
         ]
       },
       4: {
-        title: "4. Helfen oder Einmischen?",
-        demoSpeech: "Übung 4 ist ein Quiz mit 7 Fragen. Es geht um Hilfe, Tipps und ungefragte Aussagen zu privaten Themen. Für jede richtige Antwort gibt es 10 Punkte.",
-        demoSteps: [
-          { num: "1", icon: "❓", text: "Lest die Situation oder den Satz (<strong>7 Fragen</strong>)." },
-          { num: "2", icon: "🤝", text: "Entscheidet: <strong>Helfen</strong> (fragen, Nein akzeptieren) oder <strong>Einmischen</strong> (ungefragt Tipps geben oder Privates sagen/bewerten)?" },
-          { num: "3", icon: "⭐", text: "Für jede richtige Antwort gibt es direkt <strong>+10 Punkte</strong>." }
-        ],
+        title: "4. Das ist ok vs. Das ist grenzüberschreitend",
+        learned: "Ihr habt geübt zu erkennen, wann Verhalten respektvoll ist und wann Grenzen – beim Körper, in Freundschaften, im Alltag oder beim Recht am eigenen Bild – überschritten werden.",
         items: [
-          { icon: "❓", text: "„Möchtest du Hilfe?“", correct: "helfen", explain: "Du fragst vorher freundlich und lässt die Wahl offen." },
-          { icon: "💡", text: "Ungefragter Ratschlag: „An deiner Stelle würde ich das ganz anders machen!“", correct: "einmischen", explain: "Ungefragte Ratschläge können sich wie Einmischen anfühlen." },
-          { icon: "🔒", text: "Ungefragt Privates sagen: „Ich erzähle jetzt allen, was du gestern gesagt hast.“", correct: "einmischen", explain: "Private Dinge ungefragt weiterzusagen oder zu thematisieren überschreitet Grenzen." },
-          { icon: "👂", text: "„Sag Bescheid, wenn du Hilfe brauchst.“", correct: "helfen", explain: "Die andere Person entscheidet selbst, ob sie Hilfe möchte." },
-          { icon: "🧠", text: "Ungefragter Ratschlag: „Du musst einfach ruhiger bleiben, das ist doch leicht.“", correct: "einmischen", explain: "Ein ungefragter Ratschlag ohne Rückfrage ist Einmischen." },
-          { icon: "💬", text: "Ungefragt Privates kommentieren: „Warum hast du denn schon wieder so wenig Geld dabei?“", correct: "einmischen", explain: "Ungefragte Bemerkungen zu Privatem (wie Geld oder Familie) sind Einmischen." },
-          { icon: "🧩", text: "„Soll ich dir kurz zeigen, wie es geht?“", correct: "helfen", explain: "Du fragst vorher nach, ob das gewünscht ist." }
+          {
+            icon: "🛠️",
+            text: "Jemand sagt: „Ich mach das für dich.“ – und nimmt dir die Arbeit einfach weg, obwohl du es selbst machen wolltest.",
+            correct: "grenze",
+            wrongPrefix: "Das ist grenzüberschreitend, weil",
+            rightPrefix: "Richtig, das ist grenzüberschreitend, weil",
+            explain: "dir die Entscheidung weggenommen wird, es selbst zu versuchen. Im nächsten Beispiel seht ihr, wie es freundlich geht."
+          },
+          {
+            icon: "🙋",
+            text: "Jemand fragt: „Darf ich dir helfen?“ – und wartet ab, ob du Hilfe möchtest.",
+            correct: "ok",
+            wrongPrefix: "Das ist nicht grenzüberschreitend, sondern okay, weil",
+            rightPrefix: "Richtig, das ist okay, weil",
+            explain: "vorher gefragt wird und du selbst entscheidest, ob du Hilfe willst."
+          },
+          {
+            icon: "🤗",
+            text: "Jemand umarmt dich einfach, ohne vorher zu fragen, ob du das möchtest.",
+            correct: "grenze",
+            wrongPrefix: "Das ist grenzüberschreitend, weil",
+            rightPrefix: "Richtig, das ist grenzüberschreitend, weil",
+            explain: "man immer(!) vorher fragen muss, bevor man jemanden umarmt oder anfasst. Ohne zu fragen ist jede Berührung grenzüberschreitend."
+          },
+          {
+            icon: "🤐",
+            text: "Du mischst dich ohne zu fragen in den Streit zweier Freunde ein und erzählst beiden unterschiedliche Sachen.",
+            correct: "grenze",
+            wrongPrefix: "Das ist grenzüberschreitend, weil",
+            rightPrefix: "Richtig, das ist grenzüberschreitend, weil",
+            explain: "du dich ungefragt in eine andere Freundschaft einmischt und den Streit schlimmer machst, statt die beiden selbst reden zu lassen."
+          },
+          {
+            icon: "📸",
+            text: "Social Media: Jemanden heimlich fotografieren und das Foto ohne zu fragen hochladen.",
+            correct: "grenze",
+            wrongPrefix: "Das ist grenzüberschreitend, weil",
+            rightPrefix: "Richtig, das ist grenzüberschreitend, weil",
+            explain: "es sogar gesetzlich verboten ist, ohne Erlaubnis ein Foto zu machen oder hochzuladen (Recht am eigenen Bild)."
+          },
+          {
+            icon: "📱",
+            text: "Social Media: Einen privaten Chat-Verlauf heimlich abfotografieren und an andere weiterschicken.",
+            correct: "grenze",
+            wrongPrefix: "Das ist grenzüberschreitend, weil",
+            rightPrefix: "Richtig, das ist grenzüberschreitend, weil",
+            explain: "private Nachrichten im Vertrauen geschrieben werden und das Weiterschicken Vertrauen zerstört."
+          },
+          {
+            icon: "🏷️",
+            text: "Social Media: Vor dem Markieren auf einem Gruppenfoto kurz fragen: „Ist es für dich okay, wenn ich dich verlinke?“",
+            correct: "ok",
+            wrongPrefix: "Das ist nicht grenzüberschreitend, sondern okay, weil",
+            rightPrefix: "Richtig, das ist okay, weil",
+            explain: "vorher gefragt wird und die andere Person selbst entscheidet, ob ihr Name sichtbar ist."
+          }
         ]
       }
     };
 
     const AMPEL_OPTIONS = [
-      { label: "🟢 Grün: Ist okay", short: "Grün", sub: "Ist okay", cls: "zone-green", icon: "🟢" },
-      { label: "🟡 Gelb: Kommt darauf an", short: "Gelb", sub: "Kommt darauf an", cls: "zone-yellow", icon: "🟡" },
-      { label: "🔴 Rot: Stopp / Nicht okay", short: "Rot", sub: "Stopp / Nicht okay", cls: "zone-red", icon: "🔴" }
+      { key: "green", label: "🟢 Grün: Ist okay", short: "Grün", sub: "Ist okay", cls: "zone-green", icon: "🟢" },
+      { key: "yellow", label: "🟡 Gelb: Kommt darauf an", short: "Gelb", sub: "Kommt darauf an", cls: "zone-yellow", icon: "🟡" },
+      { key: "red", label: "🔴 Rot: Stopp / Nicht okay", short: "Rot", sub: "Stopp / Nicht okay", cls: "zone-red", icon: "🔴" }
     ];
+
+    let playerA = { name: "Person A" };
+    let playerB = { name: "Person B" };
+
+    let currentView = "intro";
+    let exercisePhase = "demo";
 
     let teamPoints = 0;
     let currentExId = null;
     let currentStep = 0;
-    let turn = "A";
-    let choiceA = null;
-    let choiceB = null;
     let currentBeamPercent = 50;
+    let isDraggingBeam = false;
     let demoTimers = [];
+    let starTimers = [];
 
-    function stripTags(html) {
-      const div = document.createElement("div");
-      div.innerHTML = html;
-      return (div.textContent || div.innerText || "").trim();
+    let savedState = { 1: {}, 2: {}, 3: {}, 4: {} };
+
+    function getStepRecord(exId = currentExId, step = currentStep) {
+      if (!savedState[exId]) savedState[exId] = {};
+      if (!savedState[exId][step]) {
+        savedState[exId][step] = {
+          choiceA: null,
+          choiceKeyA: null,
+          choiceB: null,
+          choiceKeyB: null,
+          awardedTalk: false,
+          quizIdx: null,
+          quizAnswer: null,
+          awardedQuiz: false
+        };
+      }
+      return savedState[exId][step];
+    }
+
+    function extractFictionalName(text) {
+      const m = text && text.match(/^([A-ZÄÖÜ][a-zäöüß]+)/);
+      return m ? m[1] : "diese Person";
+    }
+
+    function hideAllViews() {
+      document.getElementById("view-intro").classList.add("hidden");
+      document.getElementById("view-players").classList.add("hidden");
+      document.getElementById("view-home").classList.add("hidden");
+      document.getElementById("view-exercise").classList.add("hidden");
+    }
+
+    function hideTaskSubSheets() {
+      document.getElementById("situation-wrapper").classList.add("hidden");
+      document.getElementById("answer-area").classList.add("hidden");
+      document.getElementById("answer-area").innerHTML = "";
+      document.getElementById("talk-question-sheet").classList.add("hidden");
+      document.getElementById("talk-question-sheet").innerHTML = "";
+      document.getElementById("round-done-sheet").classList.add("hidden");
+      document.getElementById("round-done-sheet").innerHTML = "";
+      document.getElementById("quiz-feedback-sheet").classList.add("hidden");
+      document.getElementById("quiz-feedback-sheet").innerHTML = "";
+    }
+
+    function updateBackButtonState() {
+      const btn = document.getElementById("btn-back");
+      if (!btn) return;
+      btn.disabled = currentView === "intro";
+    }
+
+    function openIntroSheet() {
+      currentView = "intro";
+      hideAllViews();
+      document.getElementById("view-intro").classList.remove("hidden");
+      document.getElementById("btn-home").classList.add("hidden");
+      updateBackButtonState();
+    }
+
+    function openPlayersSheet() {
+      currentView = "players";
+      hideAllViews();
+      document.getElementById("view-players").classList.remove("hidden");
+      document.getElementById("btn-home").classList.add("hidden");
+      updateBackButtonState();
+    }
+
+    function openOverview() {
+      updatePlayerSettings();
+      currentView = "home";
+      hideAllViews();
+      document.getElementById("view-home").classList.remove("hidden");
+      document.getElementById("btn-home").classList.add("hidden");
+      updateBackButtonState();
+    }
+
+    function goBack() {
+      if (document.getElementById("pause-overlay").classList.contains("visible")) {
+        togglePause(false);
+        return;
+      }
+
+      if (currentView === "intro") return;
+
+      if (currentView === "players") {
+        openIntroSheet();
+        return;
+      }
+
+      if (currentView === "home") {
+        openPlayersSheet();
+        return;
+      }
+
+      if (currentView === "exercise") {
+        clearDemoTimers();
+        clearStarTimers();
+
+        if (exercisePhase === "demo") {
+          goHome();
+          return;
+        }
+
+        if (exercisePhase === "award") {
+          showUnitSummary();
+          return;
+        }
+
+        if (exercisePhase === "summary") {
+          currentStep = EXERCISES[currentExId].items.length;
+          document.getElementById("unit-summary-container").classList.add("hidden");
+          document.getElementById("task-container").classList.remove("hidden");
+          if (currentExId === 1 || currentExId === 2) {
+            showRoundDoneSheet();
+          } else {
+            loadCurrentItem();
+          }
+          return;
+        }
+
+        if (currentExId === 1 || currentExId === 2) {
+          if (exercisePhase === "roundDone") {
+            showTalkQuestionSheet();
+            return;
+          }
+          if (exercisePhase === "talkQuestion") {
+            showHandoverToBothSheet();
+            return;
+          }
+          if (exercisePhase === "handoverToBoth") {
+            renderPicker("B");
+            return;
+          }
+          if (exercisePhase === "pickB") {
+            showHandoverToBSheet();
+            return;
+          }
+          if (exercisePhase === "handoverToB") {
+            renderPicker("A");
+            return;
+          }
+          if (exercisePhase === "pickA") {
+            showHandoverToASheet();
+            return;
+          }
+          if (exercisePhase === "handoverToA") {
+            if (currentStep > 1) {
+              currentStep--;
+              renderProgressDots();
+              showRoundDoneSheet();
+            } else {
+              startExercise(currentExId);
+            }
+            return;
+          }
+        }
+
+        if (currentExId === 3 || currentExId === 4) {
+          if (exercisePhase === "teamStart") {
+            startExercise(currentExId);
+            return;
+          }
+          if (exercisePhase === "quizFeedback") {
+            renderQuizQuestion(getStepRecord(currentExId, currentStep), false);
+            return;
+          }
+          if (exercisePhase === "quiz") {
+            if (currentStep > 1) {
+              currentStep--;
+              loadCurrentItem();
+            } else {
+              showTeamStartSheet();
+            }
+            return;
+          }
+        }
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "ArrowLeft") {
+        goBack();
+      }
+    });
+
+    function updatePlayerSettings() {
+      const valA = document.getElementById("input-name-a").value.trim();
+      const valB = document.getElementById("input-name-b").value.trim();
+      playerA.name = valA || "Person A";
+      playerB.name = valB || "Person B";
+      document.getElementById("menu-pair-label").textContent =
+        `Ihr wechselt euch ab (${playerA.name} & ${playerB.name}).`;
     }
 
     function addPoints(amount) {
@@ -1083,37 +1684,24 @@
       }
     }
 
-    function speakText(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const clean = stripTags(text);
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = "de-DE";
-      u.rate = 0.95;
-      window.speechSynthesis.speak(u);
-    }
-
-    function speakCurrentReflection() {
-      const item = EXERCISES[currentExId].items[currentStep - 1];
-      speakText(`${item.reflection} Denk-Impulse: ${item.impulses.join(", ")}`);
-    }
-
     function togglePause(show) {
       const overlay = document.getElementById("pause-overlay");
       if (show) {
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         overlay.classList.add("visible");
       } else {
         overlay.classList.remove("visible");
       }
     }
 
+    function clearStarTimers() {
+      starTimers.forEach(t => clearTimeout(t));
+      starTimers = [];
+    }
+
     function goHome() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       clearDemoTimers();
-      document.getElementById("view-home").classList.remove("hidden");
-      document.getElementById("view-exercise").classList.add("hidden");
-      document.getElementById("btn-home").classList.add("hidden");
+      clearStarTimers();
+      openOverview();
     }
 
     function clearDemoTimers() {
@@ -1122,57 +1710,86 @@
     }
 
     function startExercise(id) {
+      updatePlayerSettings();
+      clearStarTimers();
       currentExId = id;
       currentStep = 0;
+      currentView = "exercise";
+      exercisePhase = "demo";
       const ex = EXERCISES[id];
 
-      document.getElementById("view-home").classList.add("hidden");
+      hideAllViews();
       document.getElementById("view-exercise").classList.remove("hidden");
       document.getElementById("btn-home").classList.remove("hidden");
       document.getElementById("exercise-title").textContent = ex.title;
 
       document.getElementById("demo-container").classList.remove("hidden");
       document.getElementById("task-container").classList.add("hidden");
+      document.getElementById("unit-summary-container").classList.add("hidden");
       document.getElementById("award-container").classList.add("hidden");
 
-      document.getElementById("btn-read-demo").onclick = () => speakText(ex.demoSpeech);
-
+      updateBackButtonState();
       renderProgressDots();
       replayDemoAnimation();
     }
 
     function replayDemoAnimation() {
       clearDemoTimers();
-      const ex = EXERCISES[currentExId];
+      const steps = buildDemoSteps(currentExId);
       const stage = document.getElementById("anim-demo-stage");
 
-      stage.innerHTML = ex.demoSteps.map((s, idx) => `
+      stage.innerHTML = steps.map((s, idx) => `
         <div class="anim-step" id="anim-step-${idx}">
           <div class="anim-num">${s.num}</div>
-          <div style="font-size: 26px;">${s.icon}</div>
+          <div style="font-size: 24px;">${s.icon}</div>
           <div>${s.text}</div>
         </div>
       `).join("");
 
-      ex.demoSteps.forEach((_, idx) => {
+      steps.forEach((_, idx) => {
         const t = setTimeout(() => {
           document.querySelectorAll(".anim-step").forEach(el => el.classList.remove("highlight"));
           const el = document.getElementById(`anim-step-${idx}`);
           if (el) {
             el.classList.add("visible", "highlight");
           }
-        }, idx * 900);
+        }, idx * 650);
         demoTimers.push(t);
       });
     }
 
     function startRealTasks() {
       clearDemoTimers();
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       currentStep = 1;
       document.getElementById("demo-container").classList.add("hidden");
       document.getElementById("task-container").classList.remove("hidden");
-      loadCurrentItem();
+
+      if (currentExId === 3 || currentExId === 4) {
+        renderProgressDots();
+        showTeamStartSheet();
+      } else {
+        loadCurrentItem();
+      }
+    }
+
+    function showTeamStartSheet() {
+      exercisePhase = "teamStart";
+      hideTaskSubSheets();
+      document.getElementById("turn-banner").innerHTML =
+        `<div class="turn-banner turn-team"><span>🤝 Team-Aufgabe</span></div>`;
+
+      const area = document.getElementById("answer-area");
+      area.classList.remove("hidden");
+      area.innerHTML = `
+        <div class="handover-sheet sheet-team">
+          <div class="handover-anim-icon">🤝</div>
+          <h2 style="font-size: 25px; margin-bottom: 10px;">Jetzt arbeitet ihr beide zusammen!</h2>
+          <p style="color: var(--text); margin-bottom: 24px;">
+            <strong>${playerA.name}</strong> und <strong>${playerB.name}</strong> schauen gemeinsam aufs iPad und entscheiden zusammen.
+          </p>
+          <button class="btn-primary" onclick="loadCurrentItem()">▶️ Zusammen starten ➡️</button>
+        </div>
+      `;
     }
 
     function renderProgressDots() {
@@ -1205,58 +1822,172 @@
       if (currentStep > ex.items.length) {
         document.getElementById("done-tag-" + currentExId).classList.remove("hidden");
         document.getElementById("menu-card-" + currentExId).classList.add("completed");
-
-        if (currentExId === 4) {
-          showGrandAward();
-        } else {
-          goHome();
-        }
+        showUnitSummary();
         return;
       }
 
-      const item = ex.items[currentStep - 1];
-      turn = "A";
-      choiceA = null;
-      choiceB = null;
-      currentBeamPercent = 50;
+      const rec = getStepRecord(currentExId, currentStep);
 
-      document.getElementById("card-icon").textContent = item.icon;
-      document.getElementById("card-text").textContent = stripTags(item.text);
-      document.getElementById("btn-read-card").onclick = () => speakText(item.text);
-
-      document.getElementById("compare-area").classList.add("hidden");
-      renderAnswerArea();
+      if (currentExId === 1 || currentExId === 2) {
+        showHandoverToASheet();
+      } else if (currentExId === 3 || currentExId === 4) {
+        renderQuizQuestion(rec, false);
+      }
     }
 
-    function renderAnswerArea() {
+    function showUnitSummary() {
+      clearStarTimers();
+      exercisePhase = "summary";
+      const ex = EXERCISES[currentExId];
+
+      document.getElementById("task-container").classList.add("hidden");
+      document.getElementById("unit-summary-container").classList.remove("hidden");
+      document.getElementById("award-container").classList.add("hidden");
+
+      document.getElementById("unit-summary-title").textContent = `Zwischenstand nach ${ex.title}`;
+      document.getElementById("unit-current-points").textContent = `Aktueller Stand: ${teamPoints} Punkte`;
+      document.getElementById("unit-learned-text").textContent = ex.learned;
+
+      const btnAfter = document.getElementById("btn-after-unit");
+      btnAfter.textContent = currentExId === 4
+        ? "🛡️ Zum Safe-Space-Team-Abzeichen ➡️"
+        : "🏠 Weiter zur Übersicht";
+
+      const stars = document.querySelectorAll("#unit-star-burst .burst-star");
+      stars.forEach(s => s.classList.remove("show"));
+      stars.forEach((star, i) => {
+        const t = setTimeout(() => star.classList.add("show"), i * 140);
+        starTimers.push(t);
+      });
+
+      launchConfetti(28);
+    }
+
+    function continueAfterUnit() {
+      clearStarTimers();
+      if (currentExId === 4) {
+        showGrandAward();
+      } else {
+        goHome();
+      }
+    }
+
+    function showHandoverToASheet() {
+      exercisePhase = "handoverToA";
+      hideTaskSubSheets();
+      document.getElementById("turn-banner").innerHTML =
+        `<div class="turn-banner turn-a"><span>📲 Runde ${currentStep}: iPad für ${playerA.name}</span></div>`;
+
+      const area = document.getElementById("answer-area");
+      area.classList.remove("hidden");
+      area.innerHTML = `
+        <div class="handover-sheet sheet-a">
+          <div class="handover-anim-icon">👤</div>
+          <h2 style="font-size: 25px; margin-bottom: 10px;">Jetzt ist ${playerA.name} dran!</h2>
+          <p style="color: var(--text); margin-bottom: 24px;">
+            <strong>${playerA.name}</strong> hat das iPad und wählt allein. <strong>${playerB.name}</strong> schaut kurz weg.
+          </p>
+          <button class="btn-primary" onclick="renderPicker('A')">▶️ ${playerA.name} startet ➡️</button>
+        </div>
+      `;
+    }
+
+    function showHandoverToBSheet() {
+      exercisePhase = "handoverToB";
+      hideTaskSubSheets();
+      document.getElementById("turn-banner").innerHTML =
+        `<div class="turn-banner turn-b"><span>📲 iPad-Wechsel</span></div>`;
+
+      const area = document.getElementById("answer-area");
+      area.classList.remove("hidden");
+      area.innerHTML = `
+        <div class="handover-sheet sheet-b">
+          <div class="handover-anim-icon">🔁</div>
+          <h2 style="font-size: 25px; margin-bottom: 10px;">Jetzt ist ${playerB.name} dran!</h2>
+          <p style="color: var(--text); margin-bottom: 24px;">
+            Gebt das iPad an <strong>${playerB.name}</strong>. Die Wahl von <strong>${playerA.name}</strong> bleibt verdeckt.
+          </p>
+          <button class="btn-primary" onclick="renderPicker('B')">▶️ ${playerB.name} startet ➡️</button>
+        </div>
+      `;
+    }
+
+    function showHandoverToBothSheet() {
+      exercisePhase = "handoverToBoth";
+      hideTaskSubSheets();
+      document.getElementById("turn-banner").innerHTML =
+        `<div class="turn-banner turn-team"><span>👀 Gemeinsames Gespräch</span></div>`;
+
+      const area = document.getElementById("answer-area");
+      area.classList.remove("hidden");
+      area.innerHTML = `
+        <div class="handover-sheet sheet-team">
+          <div class="handover-anim-icon">👀</div>
+          <h2 style="font-size: 25px; margin-bottom: 10px;">Jetzt schaut ihr beide aufs iPad!</h2>
+          <p style="color: var(--text); margin-bottom: 24px;">
+            <strong>${playerA.name}</strong> und <strong>${playerB.name}</strong> sehen jetzt beide Wahlen und bekommen eine Gesprächsfrage.
+          </p>
+          <button class="btn-primary" onclick="showTalkQuestionSheet()">▶️ Zur Gesprächsfrage ➡️</button>
+        </div>
+      `;
+    }
+
+    function renderPicker(who) {
+      const rec = getStepRecord(currentExId, currentStep);
       const item = EXERCISES[currentExId].items[currentStep - 1];
-      const banner = document.getElementById("turn-banner");
+      const charName = extractFictionalName(item.text);
+      const activePlayer = who === "A" ? playerA : playerB;
+      const savedVal = who === "A" ? rec.choiceA : rec.choiceB;
+
+      exercisePhase = who === "A" ? "pickA" : "pickB";
+      hideTaskSubSheets();
+
+      document.getElementById("turn-banner").innerHTML = who === "A"
+        ? `<div class="turn-banner turn-a"><span>👉 ${playerA.name} hat das iPad</span><span style="font-size: 16px; font-weight: normal;">${playerB.name} schaut kurz weg</span></div>`
+        : `<div class="turn-banner turn-b"><span>👉 ${playerB.name} hat das iPad</span><span style="font-size: 16px; font-weight: normal;">${playerA.name} schaut kurz weg</span></div>`;
+
+      document.getElementById("situation-wrapper").classList.remove("hidden");
+      document.getElementById("card-icon").textContent = item.icon;
+      document.getElementById("card-text").textContent = item.text;
+
       const answerArea = document.getElementById("answer-area");
+      answerArea.classList.remove("hidden");
 
       if (currentExId === 1) {
-        banner.innerHTML = turn === "A"
-          ? `<div class="turn-banner turn-a"><span>👤 Person A ist dran</span><span style="font-size: 16px; font-weight: normal;">Person B schaut kurz weg</span></div>`
-          : `<div class="turn-banner turn-b"><span>👤 Person B ist dran</span></div>`;
-
         answerArea.innerHTML = `
           <div class="grid-3">
-            ${AMPEL_OPTIONS.map((opt, idx) => `
-              <button class="choice-btn ${opt.cls}" onclick="onAmpelSelect(${idx})">
-                <span style="font-size: 40px;">${opt.icon}</span>
-                <span>${opt.short}</span>
-                <span style="font-size: 15px; font-weight: normal;">${opt.sub}</span>
-              </button>
-            `).join("")}
+            ${AMPEL_OPTIONS.map((opt, idx) => {
+              const isPicked = savedVal === opt.label;
+              return `
+                <button class="choice-btn ${opt.cls} ${isPicked ? "picked-ring" : ""}" onclick="onAmpelSelect('${who}', ${idx})">
+                  <span style="font-size: 38px;">${opt.icon}</span>
+                  <span>${opt.short}</span>
+                  <span style="font-size: 15px; font-weight: normal;">${opt.sub}</span>
+                </button>
+              `;
+            }).join("")}
           </div>
+          ${savedVal ? `
+            <div class="saved-status-bar">
+              <span>✅ Gespeichert für <strong>${activePlayer.name}</strong>: <strong>${savedVal}</strong> (ihr könnt noch neu antippen)</span>
+              <button class="btn-primary btn-small" onclick="proceedAfterPicker('${who}')">Weiter ➡️</button>
+            </div>
+          ` : ""}
         `;
       } else if (currentExId === 2) {
-        currentBeamPercent = 50;
-        banner.innerHTML = turn === "A"
-          ? `<div class="turn-banner turn-a"><span>👤 Person A schiebt die Karte auf den Strahl</span></div>`
-          : `<div class="turn-banner turn-b"><span>👤 Person B schiebt die Karte auf den Strahl</span></div>`;
+        let initialPct = 50;
+        if (savedVal) {
+          const match = savedVal.match(/\((\d+)\s*%\)/);
+          if (match) initialPct = parseInt(match[1], 10);
+        }
+        currentBeamPercent = initialPct;
+        const initZone = getBeamZoneName(initialPct);
 
         answerArea.innerHTML = `
           <div class="beam-wrapper">
+            <div class="beam-task-hint">
+              Schiebe die Karte so auf den Strahl, wie der Abstand für <strong>${charName}</strong> in dieser Situation okay ist:
+            </div>
             <div class="beam-labels">
               <span>🧍🧍 Nah</span>
               <span>🧍 ↔️ 🧍 Mittel</span>
@@ -1264,49 +1995,34 @@
             </div>
             <div class="beam-track" id="beam-track">
               <div class="beam-line"></div>
-              <div class="draggable-card" id="draggable-card" style="left: 50%; transform: translateX(-50%);">
+              <div class="draggable-card" id="draggable-card" style="left: ${initialPct}%; transform: translateX(-${initialPct}%);">
                 <span>${item.icon}</span>
-                <span id="beam-pos-label">Mitte (50 %)</span>
+                <span id="beam-pos-label">${initZone} (${initialPct} %)</span>
               </div>
             </div>
             <div class="beam-hint-row">
               <div style="display: flex; gap: 10px;">
-                <button type="button" onclick="nudgeBeam(-10)">⬅️ Näher</button>
-                <button type="button" onclick="nudgeBeam(10)">Weiter weg ➡️</button>
+                <button type="button" onclick="nudgeBeam(-12)">⬅️ Näher</button>
+                <button type="button" onclick="nudgeBeam(12)">Weiter weg ➡️</button>
               </div>
-              <button class="btn-primary" onclick="confirmBeamPosition()">✅ Position festlegen</button>
+              <button class="btn-primary" onclick="confirmBeamPosition('${who}')">✅ Position speichern</button>
             </div>
           </div>
+          ${savedVal ? `
+            <div class="saved-status-bar">
+              <span>✅ Gespeichert für <strong>${activePlayer.name}</strong>: <strong>${savedVal}</strong> (ihr könnt die Karte noch verschieben)</span>
+              <button class="btn-primary btn-small" onclick="proceedAfterPicker('${who}')">Weiter ➡️</button>
+            </div>
+          ` : ""}
         `;
         initBeamDrag();
-      } else if (currentExId === 3) {
-        banner.innerHTML = `<div class="turn-banner turn-team"><span>❓ Quiz: Welcher Satz passt?</span></div>`;
-        answerArea.innerHTML = `
-          <div class="sentence-grid">
-            ${item.options.map((opt, idx) => `
-              <button class="sentence-btn" onclick="onQuiz3Select(${idx})">
-                ${opt.text}
-              </button>
-            `).join("")}
-          </div>
-        `;
-      } else if (currentExId === 4) {
-        banner.innerHTML = `<div class="turn-banner turn-team"><span>❓ Quiz: Helfen oder Einmischen?</span></div>`;
-        answerArea.innerHTML = `
-          <div class="grid-2">
-            <button class="choice-btn zone-green" onclick="onQuiz4Select('helfen')">
-              <span style="font-size: 40px;">🤝</span>
-              <span>Helfen</span>
-              <span style="font-size: 15px; font-weight: normal;">Fragen & Nein akzeptieren</span>
-            </button>
-            <button class="choice-btn zone-red" onclick="onQuiz4Select('einmischen')">
-              <span style="font-size: 40px;">🚫</span>
-              <span>Einmischen</span>
-              <span style="font-size: 15px; font-weight: normal;">Ungefragt Tipps / Privates</span>
-            </button>
-          </div>
-        `;
       }
+    }
+
+    function getBeamZoneName(pct) {
+      if (pct <= 30) return "Nah";
+      if (pct >= 70) return "Weit weg";
+      return "Mitte";
     }
 
     function updateBeamVisual(pct) {
@@ -1317,12 +2033,7 @@
 
       card.style.left = currentBeamPercent + "%";
       card.style.transform = `translateX(-${currentBeamPercent}%)`;
-
-      let zoneName = "Mitte";
-      if (currentBeamPercent <= 30) zoneName = "Nah";
-      else if (currentBeamPercent >= 70) zoneName = "Weit weg";
-
-      label.textContent = `${zoneName} (${currentBeamPercent} %)`;
+      label.textContent = `${getBeamZoneName(currentBeamPercent)} (${currentBeamPercent} %)`;
     }
 
     function nudgeBeam(delta) {
@@ -1334,8 +2045,6 @@
       const card = document.getElementById("draggable-card");
       if (!track || !card) return;
 
-      let dragging = false;
-
       const setFromClientX = (clientX) => {
         const rect = track.getBoundingClientRect();
         const pad = 16;
@@ -1345,17 +2054,19 @@
       };
 
       card.addEventListener("pointerdown", (e) => {
-        dragging = true;
+        isDraggingBeam = true;
+        card.classList.add("dragging");
         card.setPointerCapture(e.pointerId);
       });
 
       card.addEventListener("pointermove", (e) => {
-        if (!dragging) return;
+        if (!isDraggingBeam) return;
         setFromClientX(e.clientX);
       });
 
       card.addEventListener("pointerup", () => {
-        dragging = false;
+        isDraggingBeam = false;
+        card.classList.remove("dragging");
       });
 
       track.addEventListener("click", (e) => {
@@ -1364,159 +2075,257 @@
       });
     }
 
-    function confirmBeamPosition() {
+    function confirmBeamPosition(who) {
       const pct = currentBeamPercent;
-      let zoneName = "Mitte";
-      if (pct <= 30) zoneName = "Nah";
-      else if (pct >= 70) zoneName = "Weit weg";
-      const label = `${zoneName} (${pct} %)`;
+      const label = `${getBeamZoneName(pct)} (${pct} %)`;
+      const rec = getStepRecord(currentExId, currentStep);
+      if (who === "A") rec.choiceA = label;
+      else rec.choiceB = label;
+      proceedAfterPicker(who);
+    }
 
-      if (turn === "A") {
-        choiceA = label;
-        turn = "B";
-        renderAnswerArea();
+    function onAmpelSelect(who, idx) {
+      const opt = AMPEL_OPTIONS[idx];
+      const rec = getStepRecord(currentExId, currentStep);
+      if (who === "A") {
+        rec.choiceA = opt.label;
+        rec.choiceKeyA = opt.key;
       } else {
-        choiceB = label;
-        showTalkAndInputBox();
+        rec.choiceB = opt.label;
+        rec.choiceKeyB = opt.key;
+      }
+      proceedAfterPicker(who);
+    }
+
+    function proceedAfterPicker(who) {
+      if (who === "A") {
+        showHandoverToBSheet();
+      } else {
+        showHandoverToBothSheet();
       }
     }
 
-    function onAmpelSelect(idx) {
-      const val = AMPEL_OPTIONS[idx].label;
-      if (turn === "A") {
-        choiceA = val;
-        turn = "B";
-        renderAnswerArea();
-      } else {
-        choiceB = val;
-        showTalkAndInputBox();
-      }
-    }
+    function showTalkQuestionSheet() {
+      exercisePhase = "talkQuestion";
+      hideTaskSubSheets();
 
-    function showTalkAndInputBox() {
+      const rec = getStepRecord(currentExId, currentStep);
       const item = EXERCISES[currentExId].items[currentStep - 1];
-      document.getElementById("answer-area").innerHTML = "";
-      document.getElementById("turn-banner").innerHTML = `<div class="turn-banner turn-team"><span>💬 Sprecht kurz und tragt eure Gedanken ein</span></div>`;
+      const charName = extractFictionalName(item.text);
 
-      const compareArea = document.getElementById("compare-area");
-      compareArea.classList.remove("hidden");
-      compareArea.innerHTML = `
+      document.getElementById("turn-banner").innerHTML =
+        `<div class="turn-banner turn-team"><span>💬 Gesprächsfrage</span></div>`;
+
+      const sheet = document.getElementById("talk-question-sheet");
+      sheet.classList.remove("hidden");
+
+      let questionsHtml = "";
+      if (currentExId === 1) {
+        const sides = [
+          { speaker: playerA.name, listener: playerB.name, key: rec.choiceKeyA || "yellow" },
+          { speaker: playerB.name, listener: playerA.name, key: rec.choiceKeyB || "yellow" }
+        ];
+        questionsHtml = sides.map((s) => {
+          const qFn = item.colorQuestions[s.key] || item.colorQuestions.yellow;
+          return `
+            <div class="talk-prompt-box">
+              <strong>🗣️ ${s.speaker} spricht zu ${s.listener}:</strong>
+              <p style="margin-top: 8px; font-size: 19px;">${qFn(s.speaker, s.listener, charName)}</p>
+            </div>
+          `;
+        }).join("");
+      } else {
+        questionsHtml = `
+          <div class="talk-prompt-box">
+            <strong>🗣️ Sprecht zusammen:</strong>
+            <p style="margin-top: 8px; font-size: 19px;">${item.talkQuestion(playerA.name, playerB.name, charName)}</p>
+          </div>
+        `;
+      }
+
+      sheet.innerHTML = `
         <div class="compare-row">
           <div class="choice-summary">
-            <div style="color: #075985; font-weight: bold; margin-bottom: 6px;">Person A</div>
-            <div style="font-size: 19px; font-weight: bold;">${choiceA}</div>
+            <div style="color: #075985; font-weight: bold; margin-bottom: 4px;">${playerA.name}:</div>
+            <div style="font-size: 19px; font-weight: bold;">${rec.choiceA || "–"}</div>
           </div>
           <div class="choice-summary">
-            <div style="color: #4c1d95; font-weight: bold; margin-bottom: 6px;">Person B</div>
-            <div style="font-size: 19px; font-weight: bold;">${choiceB}</div>
+            <div style="color: #4c1d95; font-weight: bold; margin-bottom: 4px;">${playerB.name}:</div>
+            <div style="font-size: 19px; font-weight: bold;">${rec.choiceB || "–"}</div>
           </div>
         </div>
 
-        <div class="reflection-box">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
-            <div>💬 ${item.reflection}</div>
-            <button class="btn-speak" onclick="speakCurrentReflection()">🔊 Vorlesen</button>
-          </div>
+        ${questionsHtml}
 
-          <div class="impulse-box">
-            <strong>💡 Denk-Impulse (Stichpunkte):</strong>
-            <div class="impulse-chips">
-              ${item.impulses.map(imp => `<span class="impulse-chip">• ${imp}</span>`).join("")}
-            </div>
-          </div>
-
-          <label for="talk-answer-input" style="display: block; margin-top: 14px; font-weight: bold; font-size: 16px;">
-            ✍️ Eure Gedanken in Stichpunkten oder kurzen Worten:
-          </label>
-          <textarea
-            id="talk-answer-input"
-            class="talk-textarea"
-            placeholder="Schreibt hier eure eigenen Stichpunkte hinein..."
-            oninput="onTalkInputChange()"
-          ></textarea>
-        </div>
-
-        <button id="btn-submit-talk" class="btn-primary" disabled onclick="submitTalkAnswer()">
-          🔒 Zuerst etwas ins Textfeld eintragen
-        </button>
+        <button class="btn-primary" onclick="showRoundDoneSheet()">▶️ Weiter ➡️</button>
       `;
     }
 
-    function onTalkInputChange() {
-      const input = document.getElementById("talk-answer-input");
-      const btn = document.getElementById("btn-submit-talk");
-      if (!input || !btn) return;
-      const hasText = input.value.trim().length > 0;
-      btn.disabled = !hasText;
-      btn.textContent = hasText
-        ? "✅ Eingetragen – Punkte sichern (+10 Punkte) ➡️"
-        : "🔒 Zuerst etwas ins Textfeld eintragen";
+    function showRoundDoneSheet() {
+      exercisePhase = "roundDone";
+      hideTaskSubSheets();
+
+      document.getElementById("turn-banner").innerHTML =
+        `<div class="turn-banner turn-team"><span>⭐ Runde geschafft</span></div>`;
+
+      const sheet = document.getElementById("round-done-sheet");
+      sheet.classList.remove("hidden");
+      sheet.innerHTML = `
+        <div class="handover-sheet sheet-team">
+          <div class="handover-anim-icon">💬</div>
+          <h2 style="font-size: 24px; margin-bottom: 10px;">Habt ihr kurz darüber gesprochen?</h2>
+          <p style="color: var(--text); margin-bottom: 24px;">
+            Wenn ihr euch ausgetauscht habt, bekommt ihr <strong>+10 Punkte</strong> für diese Runde.
+          </p>
+          <button class="btn-primary" onclick="finishTalkStep()">✅ Ja, wir haben gesprochen (+10 Punkte) ➡️</button>
+        </div>
+      `;
     }
 
-    function submitTalkAnswer() {
-      const input = document.getElementById("talk-answer-input");
-      if (!input || input.value.trim().length === 0) return;
-      addPoints(10);
+    function finishTalkStep() {
+      const rec = getStepRecord(currentExId, currentStep);
+      if (!rec.awardedTalk) {
+        rec.awardedTalk = true;
+        addPoints(10);
+      }
       currentStep++;
       loadCurrentItem();
     }
 
-    function onQuiz3Select(idx) {
-      const item = EXERCISES[3].items[currentStep - 1];
-      const chosen = item.options[idx];
+    function renderQuizQuestion(rec, showResolution = false) {
+      exercisePhase = showResolution ? "quizFeedback" : "quiz";
+      hideTaskSubSheets();
 
-      document.querySelectorAll("#answer-area button").forEach(b => b.disabled = true);
+      const ex = EXERCISES[currentExId];
+      const item = ex.items[currentStep - 1];
 
-      const compareArea = document.getElementById("compare-area");
-      compareArea.classList.remove("hidden");
+      document.getElementById("turn-banner").innerHTML = showResolution
+        ? `<div class="turn-banner turn-team"><span>💡 Auflösung für ${playerA.name} &amp; ${playerB.name}</span></div>`
+        : `<div class="turn-banner turn-team"><span>🤝 Ihr arbeitet zusammen: ${playerA.name} &amp; ${playerB.name}</span></div>`;
 
-      if (chosen.correct) {
-        addPoints(10);
-        compareArea.innerHTML = `
-          <div class="quiz-feedback quiz-ok">
-            <div style="font-size: 20px; font-weight: bold; margin-bottom: 6px;">✅ Sehr gut! (+10 Punkte)</div>
-            <p>${chosen.why}</p>
+      document.getElementById("situation-wrapper").classList.remove("hidden");
+      document.getElementById("card-icon").textContent = item.icon;
+      document.getElementById("card-text").textContent = item.text;
+
+      const answerArea = document.getElementById("answer-area");
+      answerArea.classList.remove("hidden");
+
+      if (currentExId === 3) {
+        answerArea.innerHTML = `
+          <div class="sentence-grid">
+            ${item.options.map((opt, idx) => {
+              let extraCls = "";
+              if (showResolution) {
+                extraCls = rec.quizIdx === idx ? "quiz-selected-option" : "quiz-dimmed-option";
+              } else if (rec.quizIdx === idx) {
+                extraCls = "picked-ring";
+              }
+              return `
+                <button class="sentence-btn ${extraCls}" onclick="onQuiz3Select(${idx})">
+                  ${rec.quizIdx === idx && showResolution ? "👉 " : ""}${opt.text}
+                </button>
+              `;
+            }).join("")}
           </div>
-          <button class="btn-primary" onclick="advanceQuizStep()">Weiter zur nächsten Frage ➡️</button>
+          ${!showResolution && rec.quizIdx !== null ? `
+            <div class="saved-status-bar">
+              <span>✅ Eure Wahl ist gespeichert.</span>
+              <button class="btn-primary btn-small" onclick="renderQuizQuestion(getStepRecord(), true)">Auflösung ansehen ➡️</button>
+            </div>
+          ` : ""}
         `;
-      } else {
-        compareArea.innerHTML = `
-          <div class="quiz-feedback quiz-bad">
-            <div style="font-size: 20px; font-weight: bold; margin-bottom: 6px;">❌ Keine Punkte für diese Antwort (0 Punkte)</div>
-            <p>${chosen.why}</p>
+
+        if (showResolution && rec.quizIdx !== null) {
+          const chosen = item.options[rec.quizIdx];
+          const sheet = document.getElementById("quiz-feedback-sheet");
+          sheet.classList.remove("hidden");
+          sheet.innerHTML = chosen.correct
+            ? `
+              <div class="quiz-feedback quiz-ok">
+                <div style="font-size: 20px; font-weight: bold; margin-bottom: 6px;">✅ Sehr gut! (+10 Punkte)</div>
+                <p>${chosen.why}</p>
+              </div>
+              <button class="btn-primary" onclick="advanceQuizStep()">Nächste Frage ➡️</button>
+            `
+            : `
+              <div class="quiz-feedback quiz-bad">
+                <div style="font-size: 20px; font-weight: bold; margin-bottom: 6px;">❌ Keine Punkte für diese Antwort (0 Punkte)</div>
+                <p>${chosen.why}</p>
+              </div>
+              <button class="btn-primary" onclick="advanceQuizStep()">Nächste Frage ➡️</button>
+            `;
+        }
+      } else if (currentExId === 4) {
+        answerArea.innerHTML = `
+          <div class="grid-2">
+            <button class="choice-btn zone-green ${rec.quizAnswer === "ok" ? "picked-ring" : ""}" onclick="onQuiz4Select('ok')">
+              <span style="font-size: 40px;">✅</span>
+              <span>Das ist ok</span>
+              <span style="font-size: 15px; font-weight: normal;">Respektvoll &amp; mit Frage</span>
+            </button>
+            <button class="choice-btn zone-red ${rec.quizAnswer === "grenze" ? "picked-ring" : ""}" onclick="onQuiz4Select('grenze')">
+              <span style="font-size: 40px;">🚫</span>
+              <span>Das ist grenzüberschreitend</span>
+              <span style="font-size: 15px; font-weight: normal;">Ohne Erlaubnis / übergriffig</span>
+            </button>
           </div>
-          <button class="btn-primary" onclick="advanceQuizStep()">Weiter zur nächsten Frage ➡️</button>
+          ${!showResolution && rec.quizAnswer !== null ? `
+            <div class="saved-status-bar">
+              <span>✅ Eure Wahl ist gespeichert.</span>
+              <button class="btn-primary btn-small" onclick="renderQuizQuestion(getStepRecord(), true)">Auflösung ansehen ➡️</button>
+            </div>
+          ` : ""}
         `;
+
+        if (showResolution && rec.quizAnswer !== null) {
+          const isCorrect = rec.quizAnswer === item.correct;
+          const sheet = document.getElementById("quiz-feedback-sheet");
+          sheet.classList.remove("hidden");
+          sheet.innerHTML = isCorrect
+            ? `
+              <div class="quiz-feedback quiz-ok">
+                <div style="font-size: 20px; font-weight: bold; margin-bottom: 6px;">✅ Richtig! (+10 Punkte)</div>
+                <p>${item.rightPrefix} ${item.explain}</p>
+              </div>
+              <button class="btn-primary" onclick="advanceQuizStep()">Nächste Frage ➡️</button>
+            `
+            : `
+              <div class="quiz-feedback quiz-bad">
+                <div style="font-size: 20px; font-weight: bold; margin-bottom: 6px;">❌ Nicht ganz (0 Punkte)</div>
+                <p>${item.wrongPrefix} ${item.explain}</p>
+              </div>
+              <button class="btn-primary" onclick="advanceQuizStep()">Nächste Frage ➡️</button>
+            `;
+        }
       }
     }
 
+    function onQuiz3Select(idx) {
+      const rec = getStepRecord(currentExId, currentStep);
+      const item = EXERCISES[3].items[currentStep - 1];
+      const chosen = item.options[idx];
+      rec.quizIdx = idx;
+
+      if (chosen.correct && !rec.awardedQuiz) {
+        rec.awardedQuiz = true;
+        addPoints(10);
+      }
+
+      renderQuizQuestion(rec, true);
+    }
+
     function onQuiz4Select(chosen) {
+      const rec = getStepRecord(currentExId, currentStep);
       const item = EXERCISES[4].items[currentStep - 1];
       const isCorrect = chosen === item.correct;
+      rec.quizAnswer = chosen;
 
-      document.querySelectorAll("#answer-area button").forEach(b => b.disabled = true);
-
-      const compareArea = document.getElementById("compare-area");
-      compareArea.classList.remove("hidden");
-
-      if (isCorrect) {
+      if (isCorrect && !rec.awardedQuiz) {
+        rec.awardedQuiz = true;
         addPoints(10);
-        compareArea.innerHTML = `
-          <div class="quiz-feedback quiz-ok">
-            <div style="font-size: 20px; font-weight: bold; margin-bottom: 6px;">✅ Richtig! (+10 Punkte)</div>
-            <p>${item.explain}</p>
-          </div>
-          <button class="btn-primary" onclick="advanceQuizStep()">Nächste Frage ➡️</button>
-        `;
-      } else {
-        compareArea.innerHTML = `
-          <div class="quiz-feedback quiz-bad">
-            <div style="font-size: 20px; font-weight: bold; margin-bottom: 6px;">❌ Nicht ganz (0 Punkte)</div>
-            <p>${item.explain}</p>
-          </div>
-          <button class="btn-primary" onclick="advanceQuizStep()">Nächste Frage ➡️</button>
-        `;
       }
+
+      renderQuizQuestion(rec, true);
     }
 
     function advanceQuizStep() {
@@ -1525,22 +2334,26 @@
     }
 
     function showGrandAward() {
-      document.getElementById("view-home").classList.add("hidden");
+      exercisePhase = "award";
+      hideAllViews();
       document.getElementById("view-exercise").classList.remove("hidden");
       document.getElementById("btn-home").classList.remove("hidden");
 
       document.getElementById("demo-container").classList.add("hidden");
       document.getElementById("task-container").classList.add("hidden");
+      document.getElementById("unit-summary-container").classList.add("hidden");
       document.getElementById("award-container").classList.remove("hidden");
 
       document.getElementById("exercise-title").textContent = "🛡️ Safe-Space-Team – Verleihung";
       document.getElementById("step-dots").innerHTML = "";
       document.getElementById("step-counter").textContent = "Geschafft!";
+      document.getElementById("award-team-names").textContent = `Safe-Space-Team: ${playerA.name} & ${playerB.name}`;
       document.getElementById("award-final-points").textContent = `${teamPoints} Punkte gesammelt`;
 
       launchConfetti(95);
-      speakText(`Geschafft! Ihr habt das Safe-Space-Team-Abzeichen erhalten und ${teamPoints} Punkte gesammelt.`);
     }
+
+    updateBackButtonState();
   </script>
 </body>
 </html>
